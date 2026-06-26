@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скачать Тик Ток Мод — Инструкция по установке</title>
+    <meta name="description" content="Рабочий Тик Ток мод и плагин. Пошаговая инструкция: создать аккаунт, установить регион Беларусь, пользоваться без блокировки.">
+    <meta name="keywords" content="тик ток мод, tik tok mod, скачать тик ток, тик ток Беларусь, плагин тик ток, тик ток работает">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.fontsource.org/css/noto-sans/400.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .neon-text {
+            text-shadow:
+                0 0 10px #ff006e,
+                0 0 20px #ff006e,
+                0 0 40px #ff006e,
+                0 0 80px #ff006e;
+        }
+
+        .neon-border {
+            box-shadow:
+                0 0 5px #ff006e,
+                0 0 10px #ff006e,
+                inset 0 0 5px rgba(255, 0, 110, 0.3);
+        }
+
+        .neon-cyan {
+            text-shadow:
+                0 0 10px #00f5d4,
+                0 0 20px #00f5d4,
+                0 0 40px #00f5d4;
+        }
+
+        .neon-red {
+            text-shadow:
+                0 0 10px #ff0000,
+                0 0 20px #ff0000,
+                0 0 40px #ff0000,
+                0 0 80px #ff0000;
+            animation: neon-pulse 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes neon-pulse {
+            from {
+                text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 40px #ff0000;
+                opacity: 1;
+            }
+            to {
+                text-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 20px #ff0000;
+                opacity: 0.7;
+            }
+        }
+
+        .glitch {
+            position: relative;
+            animation: glitch-skew 3s infinite linear alternate-reverse;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glitch::before {
+            color: #ff006e;
+            animation: glitch-effect 2s infinite linear alternate-reverse;
+            clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+            transform: translate(-3px, -2px);
+        }
+
+        .glitch::after {
+            color: #00f5d4;
+            animation: glitch-effect 2.5s infinite linear alternate-reverse;
+            clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+            transform: translate(3px, 2px);
+        }
+
+        @keyframes glitch-effect {
+            0% { transform: translate(0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+            100% { transform: translate(0); }
+        }
+
+        @keyframes glitch-skew {
+            0% { transform: skew(0deg); }
+            10% { transform: skew(-2deg); }
+            20% { transform: skew(2deg); }
+            30% { transform: skew(0deg); }
+            100% { transform: skew(0deg); }
+        }
+
+        .floating-emoji {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.6;
+            animation: float-up linear infinite;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee-scroll 15s linear infinite;
+        }
+
+        @keyframes marquee-scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .step-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #ff006e;
+            box-shadow:
+                0 0 15px rgba(255, 0, 110, 0.5),
+                0 0 30px rgba(255, 0, 110, 0.3);
+        }
+
+        .download-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #ff006e, #8338ec, #00f5d4);
+            background-size: 200% 200%;
+            animation: gradient-shift 3s ease infinite;
+            cursor: pointer !important;
+            text-decoration: none;
+            display: block;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow:
+                0 0 20px rgba(255, 0, 110, 0.8),
+                0 0 40px rgba(131, 56, 236, 0.6),
+                0 0 60px rgba(0, 245, 212, 0.4);
+        }
+
+        .download-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .pulse-icon {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+            animation: orb-float 10s ease-in-out infinite;
+        }
+
+        @keyframes orb-float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(30px, -30px); }
+            50% { transform: translate(-20px, 20px); }
+            75% { transform: translate(20px, 10px); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff006e, #8338ec);
+            border-radius: 4px;
+        }
+
+        .warning-block {
+            position: relative;
+            background: linear-gradient(135deg, #1a0000, #0a0a0a);
+            border: 3px solid #ff0000;
+            border-radius: 24px;
+            overflow: hidden;
+            animation: warning-glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes warning-glow {
+            from {
+                box-shadow:
+                    0 0 10px rgba(255, 0, 0, 0.5),
+                    0 0 20px rgba(255, 0, 0, 0.3),
+                    inset 0 0 10px rgba(255, 0, 0, 0.1);
+            }
+            to {
+                box-shadow:
+                    0 0 20px rgba(255, 0, 0, 0.8),
+                    0 0 40px rgba(255, 0, 0, 0.5),
+                    0 0 60px rgba(255, 0, 0, 0.3),
+                    inset 0 0 20px rgba(255, 0, 0, 0.2);
+            }
+        }
+
+        .shake-text {
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10% { transform: translateX(-2px) rotate(-1deg); }
+            20% { transform: translateX(2px) rotate(1deg); }
+            30% { transform: translateX(-2px) rotate(-1deg); }
+            40% { transform: translateX(2px) rotate(1deg); }
+            50% { transform: translateX(-1px) rotate(-0.5deg); }
+            60% { transform: translateX(1px) rotate(0.5deg); }
+            70% { transform: translateX(-1px); }
+            80% { transform: translateX(1px); }
+            90% { transform: translateX(0); }
+        }
+
+        .running-dots {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 24px;
+            pointer-events: none;
+        }
+
+        .running-dots::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border-radius: 26px;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0%,
+                #ff0000 10%,
+                transparent 20%,
+                transparent 30%,
+                #ff0000 40%,
+                transparent 50%,
+                transparent 60%,
+                #ff0000 70%,
+                transparent 80%,
+                transparent 90%,
+                #ff0000 100%
+            );
+            animation: rotate-dots 4s linear infinite;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            padding: 3px;
+        }
+
+        @keyframes rotate-dots {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .warning-flash {
+            animation: flash 1s ease-in-out infinite;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-orb" style="width: 400px; height: 400px; background: #ff006e; top: -100px; left: -100px;"></div>
+    <div class="bg-orb" style="width: 300px; height: 300px; background: #8338ec; bottom: -50px; right: -50px; animation-delay: -3s;"></div>
+    <div class="bg-orb" style="width: 250px; height: 250px; background: #00f5d4; top: 50%; left: 50%; animation-delay: -6s;"></div>
+
+    <div id="emoji-container"></div>
+
+    <div class="relative z-10 max-w-2xl mx-auto px-4 py-8">
+
+        <header class="text-center mb-12 pt-8">
+            <h1 class="glitch text-5xl md:text-7xl font-black mb-4 neon-text tracking-tight" data-text="ТИК ТОК МОД 🔥">
+                ТИК ТОК МОД 🔥
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 font-semibold neon-cyan">
+                Инструкция по установке и ссылки на скачивание
+            </p>
+            <div class="mt-4 flex justify-center gap-2 text-3xl">
+                <span class="pulse-icon">💀</span>
+                <span class="pulse-icon" style="animation-delay: 0.3s;">✨</span>
+                <span class="pulse-icon" style="animation-delay: 0.6s;">🔥</span>
+                <span class="pulse-icon" style="animation-delay: 0.9s;">💎</span>
+            </div>
+        </header>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-8 text-center neon-text">
+                📋 ПОШАГОВЫЙ ГАЙД
+            </h2>
+
+            <div class="step-card bg-gray-900 rounded-3xl p-6 mb-6 border border-gray-800">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-pink-500 to-purple-600 rounded-2xl flex items-center justify-center text-3xl font-black shadow-lg">1</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2 text-pink-400">Создать аккаунт 👤</h3>
+                        <p class="text-gray-300 leading-relaxed">Создать аккаунт в старом (заблокированном) Тик Токе, затем удалить старый Тик Ток.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card bg-gray-900 rounded-3xl p-6 mb-6 border border-gray-800">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-purple-500 to-cyan-500 rounded-2xl flex items-center justify-center text-3xl font-black shadow-lg">2</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2 text-purple-400">Скачать файлы ⬇️</h3>
+                        <p class="text-gray-300 leading-relaxed">Скачать мод и плагин по кнопкам ниже.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card bg-gray-900 rounded-3xl p-6 mb-6 border border-gray-800">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-2xl flex items-center justify-center text-3xl font-black shadow-lg">3</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2 text-cyan-400">Настроить регион 🌍</h3>
+                        <p class="text-gray-300 leading-relaxed">Зайти в скачанный плагин и поставить регион "Беларусь".</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card bg-gray-900 rounded-3xl p-6 mb-6 border border-gray-800">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-500 rounded-2xl flex items-center justify-center text-3xl font-black shadow-lg">4</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2 text-blue-400">Войти в аккаунт 🔑</h3>
+                        <p class="text-gray-300 leading-relaxed">Войти в свой аккаунт уже в новом скачанном Тик Ток моде.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step-card bg-gray-900 rounded-3xl p-6 mb-6 border border-gray-800">
+                <div class="flex items-start gap-4">
+                    <div class="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-2xl flex items-center justify-center text-3xl font-black shadow-lg">5</div>
+                    <div class="flex-1">
+                        <h3 class="text-xl font-bold mb-2 text-yellow-400">Кайфовать! 🚀</h3>
+                        <p class="text-gray-300 leading-relaxed">Пользоваться и кайфовать! 🚀</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ИСПРАВЛЕННЫЙ БЛОК КНОПОК ===== -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold mb-8 text-center neon-cyan">
+                ⬇️ СКАЧАТЬ
+            </h2>
+
+            <div class="space-y-6">
+                <!-- Кнопка Плагин -->
+                <a href="https://drive.google.com/file/d/1l68jrrfxHYgEdDb8Pg-RtZSt1WnfZWU7/view?usp=drivesdk"
+                   target="_blank"
+                   rel="noopener"
+                   class="download-btn rounded-3xl p-8 text-center block"
+                   style="cursor: pointer !important;">
+                    <div class="relative z-10 pointer-events-none">
+                        <div class="text-5xl mb-3">⚙️</div>
+                        <h3 class="text-2xl md:text-3xl font-black text-white drop-shadow-lg">
+                            Скачать Плагин ⚙️
+                        </h3>
+                        <p class="text-sm text-white/80 mt-2 font-medium">
+                            Нажми чтобы скачать →
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Кнопка Тик Ток Мод -->
+                <a href="https://drive.google.com/file/d/1ZIQuoUNu89OZ0fLTuMqTgaQrEFxQvrtY/view?usp=drivesdk"
+                   target="_blank"
+                   rel="noopener"
+                   class="download-btn rounded-3xl p-8 text-center block"
+                   style="cursor: pointer !important;">
+                    <div class="relative z-10 pointer-events-none">
+                        <div class="text-5xl mb-3">🎬</div>
+                        <h3 class="text-2xl md:text-3xl font-black text-white drop-shadow-lg">
+                            Скачать Тик Ток Мод 🎬
+                        </h3>
+                        <p class="text-sm text-white/80 mt-2 font-medium">
+                            Нажми чтобы скачать →
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </section>
+        <!-- ===== КОНЕЦ БЛОКА КНОПОК ===== -->
+
+        <div class="bg-gradient-to-r from-pink-600 via-purple-600 to-cyan-600 rounded-2xl p-4 mb-8 neon-border">
+            <div class="marquee-container">
+                <div class="marquee-content text-lg font-bold text-white">
+                    POV: Ты скачал тот самый мод • POV: Твой Тик Ток снова работает • Не благодари • Ставь лайк ❤️ • POV: Ты скачал тот самый мод • POV: Твой Тик Ток снова работает • Не благодари • Ставь лайк ❤️ •
+                </div>
+            </div>
+        </div>
+
+        <section class="mb-12">
+            <div class="warning-block p-8">
+                <div class="running-dots"></div>
+                <div class="relative z-10 text-center">
+                    <h2 class="text-5xl md:text-7xl font-black mb-6 neon-red warning-flash tracking-wider">
+                        ⚠️ ВАЖНО ⚠️
+                    </h2>
+                    <div class="flex items-center justify-center gap-3 flex-wrap">
+                        <span class="text-4xl">🛑</span>
+                        <p class="text-xl md:text-2xl text-gray-200 font-bold shake-text">
+                            Если не работает — переустановите, это баг
+                        </p>
+                        <span class="text-4xl">🐞</span>
+                    </div>
+                    <div class="mt-6 flex justify-center gap-2 text-2xl">
+                        <span class="warning-flash">⚠️</span>
+                        <span class="warning-flash" style="animation-delay: 0.2s;">🔴</span>
+                        <span class="warning-flash" style="animation-delay: 0.4s;">⚠️</span>
+                        <span class="warning-flash" style="animation-delay: 0.6s;">🔴</span>
+                        <span class="warning-flash" style="animation-delay: 0.8s;">⚠️</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center pb-8">
+            <div class="flex justify-center gap-4 text-4xl mb-4">
+                <span>🔥</span>
+                <span>💀</span>
+                <span>✨</span>
+                <span>🚀</span>
+                <span>💎</span>
+            </div>
+            <p class="text-gray-500 text-sm">Сделано с 💖 для тебя</p>
+            <p class="text-gray-600 text-xs mt-2">Не забудь поставить лайк и подписаться 😉</p>
+        </footer>
+
+    </div>
+
+    <script>
+        const emojis = ['🔥', '💀', '✨', '💎', '🚀', '❤️', '⚡', '🎵'];
+        const emojiContainer = document.getElementById('emoji-container');
+
+        function createFloatingEmoji() {
+            const emoji = document.createElement('div');
+            emoji.className = 'floating-emoji';
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + '%';
+            emoji.style.animationDuration = (Math.random() * 10 + 8) + 's';
+            emoji.style.animationDelay = Math.random() * 5 + 's';
+            emoji.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+            emojiContainer.appendChild(emoji);
+
+            setTimeout(() => {
+                if (emoji.parentNode) {
+                    emoji.parentNode.removeChild(emoji);
+                }
+            }, 20000);
+        }
+
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createFloatingEmoji, i * 300);
+        }
+
+        setInterval(createFloatingEmoji, 2000);
+    </script>
+
+</body>
+</html>
